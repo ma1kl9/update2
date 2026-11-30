@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #F3F4F8;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #E8EBF2;
+    --bg-sidebar: #FFFFFF;
+    --bg-input: #ECEEF4;
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --text-primary: #111318;
+    --text-muted: #5A6171;
+    --accent: #C8FF4D;
+    --accent-fg: #0A0B0E;
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+    --accent-border: color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --bg-canvas: #090A0E;
+    --bg-surface: #12141B;
+    --bg-elevated: #1A1D26;
+    --bg-sidebar: #0C0D12;
+    --bg-input: #0A0B0E;
+    --border-hairline: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text-primary: #F5F7FA;
+    --text-muted: #9BA1B0;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-display {
+  font-family: 'Unbounded', 'Manrope', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    var(
+      --rw-tg-bottom-inset,
+      calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px))
+    )
+  );
+}
+
+.pt-safe-tg {
+  padding-top: calc(
+    var(
+      --rw-tg-top-inset,
+      calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))
+    ) + 1.25rem
+  );
+}
+
+@media (min-width: 640px) {
+  .pt-safe-tg {
+    padding-top: calc(
+      var(
+        --rw-tg-top-inset,
+        calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))
+      ) + 1.75rem
+    );
+  }
+}
+
+.top-safe-tg {
+  top: calc(
+    var(
+      --rw-tg-top-inset,
+      calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))
+    ) + 1rem
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Seamless continuous circular marquee for single-line tracks with many featured artists */
+@keyframes rw-marquee-loop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rw-marquee-loop-active {
+  animation: rw-marquee-loop var(--rw-marquee-duration, 14s) linear infinite;
+  will-change: transform;
+}
+
+.rw-marquee-wrap:hover .rw-marquee-loop-active,
+.rw-marquee-wrap:active .rw-marquee-loop-active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-marquee-loop-active {
+    animation: none;
+  }
+}
+
+/* Standard vs Soft iPhone Liquid Glass UI surface layer */
+.rw-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, border-radius 240ms ease;
+}
+
+.rw-dock {
+  background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border-hairline);
+  transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, border-radius 240ms ease;
+}
+
+.rw-sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-hairline);
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+
+/* Refined, rounder & subtler translucent Liquid Glass */
+html[data-ui-style="liquid"] .rw-surface {
+  background-color: rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+html.dark[data-ui-style="liquid"] .rw-surface {
+  background-color: rgba(22, 25, 34, 0.40);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 24px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+html[data-ui-style="liquid"] .rw-sidebar {
+  background-color: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border-right: 1px solid rgba(255, 255, 255, 0.46);
+}
+
+html.dark[data-ui-style="liquid"] .rw-sidebar {
+  background-color: rgba(16, 18, 26, 0.44);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-ui-style="liquid"] .rw-dock {
+  background-color: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(34px) saturate(175%);
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+html.dark[data-ui-style="liquid"] .rw-dock {
+  background-color: rgba(20, 23, 32, 0.48);
+  backdrop-filter: blur(34px) saturate(175%);
+  -webkit-backdrop-filter: blur(34px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

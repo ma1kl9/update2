@@ -1,0 +1,6 @@
+{
+  "name": "RAWWAVE",
+  "description": "Telegram Mini App для музыки без цензуры: поиск треков, Моя волна, избранное, плейлисты и карточки артистов.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
